@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Support JustOne</title>
+    <meta
+      name="description"
+      content="Support JustOne — share it with someone, or leave a voluntary tip."
+    />
+    <script>
+      /*
+       * The app opens this page with ?pay=1. It forwards straight to the payment
+       * page, so the payment link can change here without an app release.
+       * Any other query parameters (such as amount) are passed through.
+       */
+      (function () {
+        var PAYMENT_URL = 'https://razorpay.me/@fixifaimart';
+        var params = new URLSearchParams(window.location.search);
+        if (params.get('pay') !== '1') return;
+        params.delete('pay');
+        var rest = params.toString();
+        window.location.replace(PAYMENT_URL + (rest ? '?' + rest : ''));
+      })();
+    </script>
+    <style>
+      :root {
+        --bg: #f5f3f0;
+        --card: #fffdfb;
+        --ink: #2e2a26;
+        --muted: #6b625a;
+        --sage: #7a8b6f;
+        --rule: #e4ded7;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.65 -apple-system,
+          BlinkMacSystemFont,
+          'Segoe UI',
+          Roboto,
+          sans-serif;
+      }
+      main {
+        max-width: 640px;
+        margin: 0 auto;
+        padding: 40px 20px 80px;
+      }
+      h1 {
+        font-size: 28px;
+        margin: 0 0 6px;
+      }
+      h2 {
+        font-size: 20px;
+        margin: 40px 0 12px;
+        color: var(--sage);
+      }
+      .lead {
+        font-size: 18px;
+        font-weight: 600;
+        margin: 28px 0 8px;
+      }
+      p {
+        color: var(--muted);
+      }
+      .pay {
+        display: inline-block;
+        margin-top: 12px;
+        padding: 12px 32px;
+        border: 1px solid var(--sage);
+        border-radius: 999px;
+        background: var(--card);
+        color: var(--sage);
+        font-weight: 600;
+        text-decoration: none;
+      }
+      .small {
+        font-size: 14px;
+        font-style: italic;
+      }
+      a {
+        color: var(--sage);
+      }
+      footer {
+        margin-top: 56px;
+        padding-top: 20px;
+        border-top: 1px solid var(--rule);
+        color: var(--muted);
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Support JustOne</h1>
+      <p class="lead">Be the catalyst for someone's first niyam.</p>
+      <p>
+        If you believe in the idea, share JustOne with someone you care about. Ask them to take
+        <strong>JUST ONE</strong> niyam today. It could be 15 minutes of swadhyay, a small tyag, a
+        moment of sanyam, or simply giving up something for the day.
+      </p>
+
+      <h2>Want to support the app?</h2>
+      <p>JustOne is free, has no ads, and has no subscriptions or monetisation.</p>
+      <p>
+        If you genuinely like the idea and want to appreciate the effort behind it, you can leave a
+        voluntary tip. Nothing in the app changes either way.
+      </p>
+      <p>
+        <a class="pay" href="https://razorpay.me/@fixifaimart" rel="noopener">Support JustOne</a>
+      </p>
+      <p class="small">
+        Payments are processed through Razorpay. The payment account is registered under
+        Fixifaimart.
+      </p>
+
+      <h2>Help and contact</h2>
+      <p>
+        Questions, a niyam that is wrong, or something that is not working — write to
+        <a href="mailto:justonejain@gmail.com">justonejain@gmail.com</a>.
+      </p>
+
+      <footer>
+        JustOne · <a href="../">Privacy Policy and Terms</a>
+      </footer>
+    </main>
+  </body>
+</html>
