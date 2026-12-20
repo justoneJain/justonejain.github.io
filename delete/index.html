@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net; connect-src https://mjfnqqzkzdlpuhbahkql.supabase.co; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'"
+    />
+    <title>Delete your JustOne account</title>
+    <style>
+      :root {
+        --bg: #f5f3f0;
+        --card: #ffffff;
+        --ink: #2d3436;
+        --muted: #636e72;
+        --primary: #5b7b9a;
+        --sage: #7d9a7d;
+        --broken: #b5695e;
+        --rule: #e0dcd7;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.55 -apple-system,
+          BlinkMacSystemFont,
+          'Segoe UI',
+          Roboto,
+          sans-serif;
+      }
+      main {
+        max-width: 420px;
+        margin: 0 auto;
+        padding: 40px 20px 60px;
+      }
+      h1 {
+        font-size: 24px;
+        margin: 0 0 8px;
+      }
+      p {
+        margin: 0 0 16px;
+        color: var(--muted);
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--rule);
+        border-radius: 14px;
+        padding: 20px;
+        margin-bottom: 16px;
+      }
+      button {
+        display: block;
+        width: 100%;
+        font: inherit;
+        font-weight: 600;
+        padding: 13px;
+        border-radius: 12px;
+        border: 1px solid var(--rule);
+        background: var(--card);
+        color: var(--ink);
+        cursor: pointer;
+        margin-bottom: 10px;
+      }
+      button.primary {
+        background: var(--primary);
+        border-color: var(--primary);
+        color: #fff;
+      }
+      button.danger {
+        background: var(--broken);
+        border-color: var(--broken);
+        color: #fff;
+      }
+      button:disabled {
+        opacity: 0.55;
+        cursor: default;
+      }
+      label {
+        display: block;
+        font-size: 13px;
+        color: var(--muted);
+        margin: 6px 0 4px;
+      }
+      .phone {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 10px;
+      }
+      .phone span {
+        padding: 12px 10px;
+        border: 1px solid var(--rule);
+        border-radius: 12px;
+        background: var(--bg);
+      }
+      input {
+        flex: 1;
+        width: 100%;
+        font: inherit;
+        padding: 12px;
+        border: 1px solid var(--rule);
+        border-radius: 12px;
+        background: #fff;
+      }
+      input:focus {
+        outline: 2px solid var(--primary);
+        border-color: var(--primary);
+      }
+      .or {
+        text-align: center;
+        color: var(--muted);
+        font-size: 13px;
+        margin: 6px 0 14px;
+      }
+      .who {
+        font-weight: 600;
+        color: var(--ink);
+      }
+      .status {
+        min-height: 1.4em;
+        font-size: 14px;
+        color: var(--broken);
+        margin: 4px 0 0;
+      }
+      .done {
+        color: var(--sage);
+        font-weight: 600;
+        font-size: 18px;
+      }
+      .fine {
+        font-size: 13px;
+      }
+      a {
+        color: var(--primary);
+      }
+      [hidden] {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Delete your JustOne account</h1>
+      <p>
+        Sign in the same way you did in the app. We then delete your name, backups and votes. This
+        can't be undone.
+      </p>
+
+      <section id="signin" class="card" hidden>
+        <button id="google" type="button">Continue with Google</button>
+        <div class="or">or</div>
+        <label for="mobile">Mobile number</label>
+        <div class="phone">
+          <span>+91</span>
+          <input id="mobile" inputmode="numeric" autocomplete="tel-national" maxlength="10" />
+        </div>
+        <button id="send" class="primary" type="button">Send code</button>
+        <div id="otpbox" hidden>
+          <label for="otp">6-digit code</label>
+          <input id="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" />
+          <div style="height: 10px"></div>
+          <button id="verify" class="primary" type="button">Sign in</button>
+        </div>
+      </section>
+
+      <section id="confirm" class="card" hidden>
+        <p>Signed in as <span id="who" class="who"></span></p>
+        <button id="delete" class="danger" type="button">Delete my account</button>
+        <div id="sure" hidden>
+          <p>This deletes everything for good. Sure?</p>
+          <button id="yes" class="danger" type="button">Yes, delete it</button>
+          <button id="cancel" type="button">Cancel</button>
+        </div>
+        <button id="signout" type="button">Sign out</button>
+      </section>
+
+      <section id="deleted" class="card" hidden>
+        <p class="done">Deleted.</p>
+        <p>Your account and everything stored with it are gone. JustOne still works as a guest.</p>
+      </section>
+
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+
+      <p class="fine">
+        Can't sign in? Email
+        <a href="mailto:justonejain@gmail.com">justonejain@gmail.com</a> with the phone number or
+        Gmail you used, and we'll delete it within 7 days.
+      </p>
+      <p class="fine"><a href="/">Privacy policy and terms</a></p>
+    </main>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.min.js"
+      integrity="sha384-V+KTTH5qFQ2FKXkwDJbJkd5KhuoOBeWMCGwL6IS/ahG129RyLqS6OGJVfo2DPCyJ"
+      crossorigin="anonymous"
+    ></script>
+    <script src="app.js"></script>
+  </body>
+</html>
