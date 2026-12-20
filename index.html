@@ -108,19 +108,23 @@
     <main>
       <header>
         <h1>JustOne</h1>
-        <p class="sub">Privacy Policy and Terms of Use · Last updated 30 August 2026</p>
+        <p class="sub">Privacy Policy and Terms of Use · Last updated [DATE OF RELEASE]</p>
       </header>
 
       <p class="lead">
-        <strong>JustOne does not collect your data.</strong> There is no account, no sign-in, and no
-        server. Everything you record - the niyam you take and whether you kept it - is stored on
-        your phone and never leaves it. We cannot see it, because it is never sent anywhere.
+        <strong>You can use JustOne without giving us anything.</strong> As a guest there is no
+        account and nothing leaves your phone. If you choose to sign in, we keep your phone number or
+        Gmail address and a backup of your history — which niyam, by its short code, and whether you
+        kept it — so you can restore it on a new phone. If you join the leaderboard we also keep the
+        name you choose and, only if you give them, your city, gender and age group. You can delete
+        everything at any time, in the app or at
+        <a href="/delete/">justonejain.github.io/delete</a>.
       </p>
 
       <h2>Privacy Policy</h2>
 
       <h3>What the app stores, and where</h3>
-      <p>All of it stays in the app's private storage on your device.</p>
+      <p>On your device, always:</p>
       <table>
         <tr>
           <th>What</th>
@@ -140,13 +144,66 @@
         </tr>
       </table>
 
+      <h3>If you sign in (optional)</h3>
+      <p>
+        Signing in is never required. If you do, the following is stored with Supabase, our backend
+        provider, on servers in India (Mumbai), encrypted in transit:
+      </p>
+      <table>
+        <tr>
+          <th>What</th>
+          <th>Why</th>
+        </tr>
+        <tr>
+          <td>Your mobile number (phone sign-in) or Gmail address and name (Google sign-in)</td>
+          <td>To sign you in and identify your backup</td>
+        </tr>
+        <tr>
+          <td>
+            Your history: for each day, a short code for the niyam (for example <code>milk</code>)
+            and whether you kept it
+          </td>
+          <td>To restore your history on a new phone or after reinstalling</td>
+        </tr>
+        <tr>
+          <td>Your total of kept sogans</td>
+          <td>To rank the leaderboard. Worked out on the server from your backup</td>
+        </tr>
+        <tr>
+          <td>The name you choose for the leaderboard (unique across JustOne)</td>
+          <td>Shown to other users only if you choose to be listed</td>
+        </tr>
+        <tr>
+          <td>Your city, gender and age group — each optional</td>
+          <td>Leaderboard filters (for example, your city). Skip any of them</td>
+        </tr>
+        <tr>
+          <td>Community sogan proposals and votes</td>
+          <td>To choose the next day's community sogan and stop repeat votes</td>
+        </tr>
+        <tr>
+          <td>Whether you agreed to occasional emails, and when</td>
+          <td>Only if you tick the optional box. Unticked, we never email you anything else</td>
+        </tr>
+      </table>
+      <p>
+        The text of your niyam is not stored on the server — only its short code. Phone sign-in
+        codes are sent by SMS through StartMessaging, an Indian SMS provider, which receives only
+        your number and the code; codes are not kept after use. Google sign-in is handled by Google,
+        which tells us your Gmail address and name.
+      </p>
+
       <h3>What we do not do</h3>
       <ul>
-        <li>No account, no login, no email address, no phone number</li>
+        <li>Signing in is optional, and the app works fully without it</li>
         <li>No analytics, no tracking, no advertising, no advertising identifiers</li>
         <li>No crash reporting or usage measurement of any kind</li>
         <li>No profiling and no automated decision-making</li>
-        <li>Nothing is sold, shared, or transferred to anyone</li>
+        <li>No ads, ever. Nothing is sold, shared, or transferred to anyone</li>
+        <li>
+          On the leaderboard, other users see only the name you chose, your city if you gave it,
+          and your total of kept sogans — never your phone number or email
+        </li>
       </ul>
 
       <h3>Permissions</h3>
@@ -170,8 +227,9 @@
         <tr>
           <td>Internet</td>
           <td>
-            Used only to open the voluntary tip page in your browser, if you choose to open it. The
-            app itself makes no network requests.
+            To open the voluntary tip page in your browser, if you choose to, and — only if you
+            sign in — to back up and restore your history, show the leaderboard and vote on the
+            community sogan.
           </td>
         </tr>
       </table>
@@ -194,35 +252,44 @@
 
       <h3>Children</h3>
       <p>
-        JustOne is intended for adults. It is not directed at children, and because it collects no
-        data at all, it holds no information about anyone of any age.
+        JustOne is intended for adults. It is not directed at children, and we do not knowingly
+        hold an account for anyone under 18. <strong>The leaderboard is 18+:</strong> to be listed
+        you confirm that you are 18 or older.
       </p>
 
       <h3>Your rights</h3>
       <p>
-        Rights of access, correction, erasure and portability all concern data a company holds about
-        you. <strong>We hold none.</strong> Your history is yours, on your phone, and only you can
-        read it.
+        As a guest we hold nothing about you. If you sign in, you can see your backed-up history in
+        the app, ask us for a copy, correct it, withdraw marketing consent, or delete everything,
+        by writing to the address below or from the app itself.
       </p>
 
-      <h3>Deleting your data</h3>
+      <h3 id="delete-account">Deleting your account and data</h3>
       <p>
-        <strong>Uninstall the app.</strong> That removes every niyam, every day of history, and
+        <strong>If you signed in:</strong> open JustOne → Profile → Account → <em>Delete account</em>.
+        This permanently deletes your account, phone number or email, name, profile details,
+        backed-up history and votes from our server, immediately. If you no longer have the app, go
+        to <a href="/delete/">justonejain.github.io/delete</a>, sign in the same way, and delete it
+        there. If you can't sign in, email
+        <a href="mailto:justonejain@gmail.com">justonejain@gmail.com</a> with the phone number or
+        Gmail you used, and we will delete it within 7 days.
+      </p>
+      <p>
+        <strong>On your phone:</strong> uninstall the app. That removes every niyam, every day of history, and
         every setting, permanently and immediately. There is nothing on any server to delete and
         nothing to request from us. You can also clear the app's storage from your phone's Settings
         → Apps → JustOne → Storage to start again without uninstalling.
       </p>
       <p>
-        Because your history lives only on your phone, we cannot recover it. If you uninstall,
-        change phones, or clear the app's storage, it is gone.
+        As a guest your history lives only on your phone, so we cannot recover it. If you
+        uninstall, change phones, or clear the app's storage, it is gone — signing in is how to keep
+        it.
       </p>
 
       <h3>If this ever changes</h3>
       <p>
-        Should a future version add optional sign-in or backup, it will be exactly that — optional —
-        and this page and the app's Play Store data-safety disclosure will be updated before that
-        version is released. Continuing to use the version you have will never start collecting
-        anything.
+        If a future version collects anything new, it will be optional, and this page and the app's
+        Play Store data-safety disclosure will be updated before that version is released.
       </p>
 
       <h2>Terms of Use</h2>
@@ -250,9 +317,16 @@
 
       <h3>Your responsibility</h3>
       <ul>
-        <li>Your history exists only on your phone. Losing the phone means losing the history.</li>
+        <li>
+          As a guest, your history exists only on your phone. Losing the phone means losing the
+          history unless you have signed in.
+        </li>
         <li>Reminders depend on your phone's notification settings and battery optimisation.</li>
         <li>Do not use the app in a way that breaks the law or interferes with its operation.</li>
+        <li>
+          Leaderboard names and community sogan proposals must not be offensive or pretend to be
+          someone else. We may remove a name or proposal that is, or take you off the leaderboard.
+        </li>
       </ul>
 
       <h3>No warranty, and limits</h3>
@@ -282,7 +356,7 @@
       </p>
 
       <footer>
-        JustOne · Last updated 30 August 2026 · This page covers both the Privacy Policy and the
+        JustOne · Last updated [DATE OF RELEASE] · This page covers both the Privacy Policy and the
         Terms of Use.
       </footer>
     </main>
